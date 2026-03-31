@@ -449,8 +449,8 @@ elif(target_device==8):
     real_key_02 = 0x08 # key of the target domain
 
 
-source_file_path = '../Cross-Device-Profiled-Attack/Different_Probe_Positions/Data/device0'+str(source_device)+'/'
-target_file_path = '../Cross-Device-Profiled-Attack/Different_Probe_Positions/Data/device0'+str(target_device)+'/'
+source_file_path = './Data/device0'+str(source_device)+'/'
+target_file_path = './Data/device0'+str(target_device)+'/'
 
 no_cuda =False
 cuda = not no_cuda and torch.cuda.is_available()
@@ -550,11 +550,11 @@ class UTLA_Net(nn.Module):
             nn.BatchNorm1d(8),
             nn.AvgPool1d(kernel_size=2, stride=2))
         
-        self.features_2 = nn.Sequential(    
-            nn.Conv1d(8, 16, kernel_size=11),
+        self.features_2 = nn.Sequential(
+            nn.Conv1d(8, 16, kernel_size=9),
             nn.SELU(),
             nn.BatchNorm1d(16),
-            nn.AvgPool1d(kernel_size=11, stride=11))
+            nn.AvgPool1d(kernel_size=9, stride=9))
         
         self.features_3 = nn.Sequential(  
             nn.Conv1d(16, 32, kernel_size=2),
@@ -562,11 +562,11 @@ class UTLA_Net(nn.Module):
             nn.BatchNorm1d(32),
             nn.AvgPool1d(kernel_size=3, stride=3),
         )
-        self.features_4 = nn.Sequential(  
-            nn.Conv1d(32, 64, kernel_size=5),
+        self.features_4 = nn.Sequential(
+            nn.Conv1d(32, 64, kernel_size=2),
             nn.SELU(),
             nn.BatchNorm1d(64),
-            nn.AvgPool1d(kernel_size=5, stride=5),
+            nn.AvgPool1d(kernel_size=2, stride=2),
             nn.Flatten()
         )
         # the fully-connected layer 1
@@ -581,6 +581,8 @@ class UTLA_Net(nn.Module):
     # how the network runs
     def forward(self, target):
         #target data flow
+        if(target.shape[2]!=500):
+            target = target[:, :, 450:450+500]
         target = self.features_1(target)
         target_0 = self.features_2(target)
         target_1 = self.features_3(target_0)
@@ -716,5 +718,3 @@ UTLA_test_model.load_state_dict(model_dict)
 with torch.no_grad():
     print('Result on target device:')
     test(UTLA_test_model, UTLA_profile_model, target_device_id, model_flag='UTLA_target')
-
-
