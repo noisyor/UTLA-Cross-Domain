@@ -1,29 +1,12 @@
-Download the ASCADv2 dataset from [here](https://www.data.gouv.fr/fr/datasets/ascadv2/#/resources/a6cf925c-079c-4468-a723-d94bce6c31f8). The scripts expect the extracted HDF5 file in the current folder with the name `ascadv2.h5`.
+# ASCADv2
 
-Here are the files for ASCADv2 dataset.
+[Download ASCADv2](https://www.data.gouv.fr/fr/datasets/ascadv2/#/resources/a6cf925c-079c-4468-a723-d94bce6c31f8) and place the extracted file here as ascadv2.h5. The transfer command also reads ../ASCADv1-variable-key/ascad-variable.h5.
 
-Step-1: Run profiling step using Source_Profiling.py
-Set train_first_time to 1 for training or to 0 for inference on source dataset
+From the repository root:
+
+```bash
+cd ASCADv2
+python3 Source_Profiling.py 1
+python3 ASCADV2_Direct_Transfer.py 1 0
+python3 ASCADV2_to_ASCADV1_Transfer_UTLA.py 1 1 1 0 0
 ```
-python Source_Profiling.py train_first_time
-```
-
-For the profiling test script:
-
-```
-python Source_Profiling_test.py train_first_time print_intermediate_GE
-```
-
-Step-2: Run direct transfer attack.
-
-```
-python ASCADV2_Direct_Transfer.py train_first_time print_intermediate_GE
-```
-
-Step-3: Run ASCADv2 to ASCADv1 variable-key UTLA.
-
-```
-python ASCADV2_to_ASCADV1_Transfer_UTLA.py set_UTLA_train source_device target_device print_intermediate_GE auto_enc_train
-```
-
-This script expects the ASCADv1 variable-key dataset and pre-trained ASCADv1 model in `../ASCADv1-variable-key/`.

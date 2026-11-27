@@ -19,6 +19,10 @@ import random
 import sys
 import h5py
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 # main
 train_first_time= int(sys.argv[1])
 source_device= int(sys.argv[2]) 
@@ -307,7 +311,7 @@ def test(model, device_id, model_flag='pretrained'):
     print('Target test loss: {:.4f}, Target test accuracy: {}/{} ({:.2f}%)\n'.format(
         test_loss.data, correct, len(test_loader.dataset),
         100. * correct / len(test_loader.dataset)))
-    # show the guessing entropy and success rate
+    # Plot guessing entropy and accuracy.
     plot_guessing_entropy(test_preds_all.numpy(), real_key, device_id, model_flag)
 
 ### show the guessing entropy 

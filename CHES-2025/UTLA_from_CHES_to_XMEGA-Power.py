@@ -74,7 +74,7 @@ XMEGA_TARGET_DEVICE = 2  # Target XMEGA device (1-8)
 # Training parameters (Section 6.1 and Supplementary H)
 BATCH_SIZE = 256
 PRETRAIN_EPOCHS = 50
-TRANSFER_EPOCHS = 20  # Reduced for diagnostic (paper: 20-50 epochs)
+TRANSFER_EPOCHS = 20
 PRETRAIN_LR = 1e-3
 ENCODER_LR = 1e-4      # Paper: "1e-5 and 1e-3" (Supplementary H)
 DISCRIMINATOR_LR = 1e-4  # Paper: "smaller learning rate for discriminator"
@@ -87,14 +87,7 @@ LAMBDA2 = 0.05   # Weight for penultimate layer (features_3) MMD
 # Encoder initialization options:
 # 'random'  - Random init (paper recommends for heterogeneous transfer)
 # 'source'  - Copy from source (CHES) model
-# 'xmega'   - Use supervised XMEGA model (for diagnostic: start from good solution)
-ENCODER_INIT = 'xmega'  # Options: 'random', 'source', 'xmega'
-
-# Path to supervised XMEGA model (used when ENCODER_INIT='xmega')
-XMEGA_SUPERVISED_PATH = os.environ.get(
-    "XMEGA_SUPERVISED_PATH",
-    "../XMEGA-Power/models/pre-trained_device2.pth",
-)
+ENCODER_INIT = os.environ.get('UTLA_ENCODER_INIT', 'random')
 
 USE_ADVERSARIAL = True  # Use full ADDA+MMD (Eq. 15)
 
@@ -104,7 +97,7 @@ CLASS_NUM = 256
 N_EXPERIMENTS = 100
 
 # Early stopping
-PATIENCE = 20  # High to avoid early stopping in diagnostic runs
+PATIENCE = 20
 
 # Device
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
@@ -1189,48 +1182,19 @@ def run_transfer(xmega_device=XMEGA_TARGET_DEVICE):
         target_model = UTLA_Net_3Layer(trace_length=XMEGA_TRACE_LENGTH, num_classes=CLASS_NUM).to(device)
     discriminator = Discriminator(input_size=source_model.flatten_size).to(device)
     
-    # Initialize models based on ENCODER_INIT setting
+    if ENCODER_INIT not in ('random', 'source'):
+        raise ValueError(f"Unknown UTLA_ENCODER_INIT: {ENCODER_INIT}")
+    if not os.path.isfile(CHES_PRETRAINED_PATH):
+        raise FileNotFoundError(f"Train the CHES source model first: {CHES_PRETRAINED_PATH}")
+    source_state = torch.load(CHES_PRETRAINED_PATH, map_location=device, weights_only=True)
+    source_model.load_state_dict(source_state['model_state_dict'])
     if ENCODER_INIT == 'random':
-        # Load source model, random target encoder + source classifier
-        print("Using RANDOM initialization for target encoder")
-        if os.path.exists(CHES_PRETRAINED_PATH):
-            checkpoint = torch.load(CHES_PRETRAINED_PATH)
-            source_model.load_state_dict(checkpoint['model_state_dict'])
-            print(f"  Loaded source model from {CHES_PRETRAINED_PATH}")
-        else:
-            print(f"  WARNING: {CHES_PRETRAINED_PATH} not found, using random source model")
-            print(f"  Run with --mode pretrain first to create it")
+        print("Using random target encoder initialization")
         target_model.classifier_1.load_state_dict(source_model.classifier_1.state_dict())
         target_model.final_classifier.load_state_dict(source_model.final_classifier.state_dict())
-        
-    elif ENCODER_INIT == 'source':
-        # Full source initialization (homogeneous transfer)
-        print("Using SOURCE (CHES) initialization for target encoder")
-        if os.path.exists(CHES_PRETRAINED_PATH):
-            checkpoint = torch.load(CHES_PRETRAINED_PATH)
-            source_model.load_state_dict(checkpoint['model_state_dict'])
-            target_model.load_state_dict(checkpoint['model_state_dict'])
-            print(f"  Loaded both models from {CHES_PRETRAINED_PATH}")
-        else:
-            print(f"  WARNING: {CHES_PRETRAINED_PATH} not found")
-            print(f"  Run with --mode pretrain first to create it")
-            
-    elif ENCODER_INIT == 'xmega':
-        # Use supervised XMEGA model for BOTH source and target (diagnostic)
-        print(f"Using XMEGA SUPERVISED initialization")
-        print(f"  Loading from: {XMEGA_SUPERVISED_PATH}")
-        xmega_checkpoint = torch.load(XMEGA_SUPERVISED_PATH)
-        xmega_state = xmega_checkpoint['model_state_dict']
-        
-        # Load XMEGA model into both source and target
-        # This tests: does ADDA+MMD preserve a good encoder?
-        source_model.load_state_dict(xmega_state)
-        target_model.load_state_dict(xmega_state)
-        
-        print("  Loaded XMEGA supervised model into BOTH source and target")
-        print("  This tests if ADDA+MMD preserves a good encoder")
     else:
-        raise ValueError(f"Unknown ENCODER_INIT: {ENCODER_INIT}")
+        print("Using source model target encoder initialization")
+        target_model.load_state_dict(source_state['model_state_dict'])
     
     # Freeze source model
     for param in source_model.parameters():
@@ -1412,9 +1376,9 @@ def run_transfer(xmega_device=XMEGA_TARGET_DEVICE):
     plt.savefig(f'{FIGURES_DIR}/utla_training_xmega{xmega_device}.png', dpi=150)
     plt.close()
     
-    # Final Summary - report FINAL values, not best
+    # Final epoch summary
     print("\n" + "="*60)
-    print("FINAL RESULTS (reporting final NTGE, not best)")
+    print("FINAL RESULTS (epoch 20)")
     print("="*60)
     
     print(f"\nNTGE Progression:")
@@ -1422,11 +1386,11 @@ def run_transfer(xmega_device=XMEGA_TARGET_DEVICE):
     print(f"  Phase 1 (epoch 10):  {phase1_ntge}")
     print(f"  Phase 2 (epoch 20):  {phase2_ntge}")
     
-    print(f"\nDegradation:")
+    print(f"\nChange from baseline:")
     print(f"  After Phase 1: {phase1_ntge - baseline_ntge:+d} traces")
     print(f"  After Phase 2: {phase2_ntge - baseline_ntge:+d} traces")
     
-    print(f"\nSaved checkpoints:")
+    print(f"\nSaved models:")
     print(f"  Phase 1: {OUTPUT_DIR}/utla_ches_to_xmega{xmega_device}_phase1.pth")
     print(f"  Phase 2: {OUTPUT_DIR}/utla_ches_to_xmega{xmega_device}_phase2.pth")
 
@@ -1446,9 +1410,13 @@ def run_eval(xmega_device=XMEGA_TARGET_DEVICE):
                                      shuffle=False, num_workers=4)
     
     # Load model
-    model = UTLA_Net(trace_length=XMEGA_TRACE_LENGTH, num_classes=CLASS_NUM).to(device)
-    checkpoint = torch.load(f'{OUTPUT_DIR}/utla_ches_to_xmega{xmega_device}.pth')
-    model.load_state_dict(checkpoint['model_state_dict'])
+    model_class = UTLA_Net_4Layer if USE_4LAYER_ARCH else UTLA_Net_3Layer
+    model = model_class(trace_length=XMEGA_TRACE_LENGTH, num_classes=CLASS_NUM).to(device)
+    final_state = torch.load(
+        f'{OUTPUT_DIR}/utla_ches_to_xmega{xmega_device}_phase2.pth',
+        map_location=device, weights_only=True,
+    )
+    model.load_state_dict(final_state['model_state_dict'])
     
     # Evaluate
     evaluate_attack(model, xmega_attack_loader,

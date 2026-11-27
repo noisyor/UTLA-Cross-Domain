@@ -1,0 +1,1076 @@
+{
+  "case": "XMEGA Power-to-Power 8x8 matched transfer",
+  "phase": "exploratory_first_pass",
+  "source_training_rows": 25000,
+  "target_labels_loaded_by_adaptation": false,
+  "score_rule": "summed AES-candidate class probability; largest score selects one key",
+  "inputs": {
+    "Power": {
+      "1": {
+        "X_train.npy": {
+          "sha256": "1e17496ea19d6c42fc2c2e42335e5306e2314058eeaa8ca2d6767ef2e777af9f",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "43da1065d1837aeba5033835fffdf3a619ac3e8a3ecb0a783e7daea741c72268",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "099cac5cafbea8acb8a1dca381e5cbcd2a6c4ca050587d20442dc7a6bd1cf834",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "6a8c06b481b2fc9d7415b8a3a174c48dab3fee48a2af716a64affb7d50c235c3",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "9a676398ef2a28540b68ec0e1ffc9e8ee56e41ccf194173db9c13d2f0077d467",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "5cdd17d109779935e8bbb7063dc2781c35a7d95609d9dbfd53ff441087ec03f7",
+          "bytes": 5128
+        }
+      },
+      "2": {
+        "X_train.npy": {
+          "sha256": "60dd6f205d35deccbaadaf1eef142fa661ef6924c337769c74ebe23a2b937dae",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "229b509814768408e94fe7040fe803eb9d129ffc07a81753abb7b3c13601ab41",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "3f31ea4effac4a6e104146d41873ef1fe33ea67918bd096fefd433421da4329a",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "6cfb704556c97d764832d2f430c83ec880d823a47f964412bc380184f9de3ff8",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "089f10c0af8076590c07a575b03a1f187eae43c5957008c16f61d89fe81d97fc",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "5b70613f56aab4ecd1c6277ead3f8bd066283dd42b0b2d0d2f4c7ccc6a5217f1",
+          "bytes": 5128
+        }
+      },
+      "3": {
+        "X_train.npy": {
+          "sha256": "ce6fda00327560bf15afac424bfa3a6b70305526d616315745ad8dc4fb196a3c",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "2936b9a69778525fcf2223d929fd1c7d906673c99f8a72f3e3b5eef8f265bb9b",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "47d68a31e415da21d7547bea2cff6d26d35ac08262ef442722eef0864252977b",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "46a62e7d006a14171ad17bf38dc9f84d36ae739c584b17ab18980ef881ee738c",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "d2492e7b5ee75705765cb303723123ff6681466d2a2d69df7f4a4b8965824261",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "ed8a648a1dd750ab8b81b16ce396a3256a0b13dae2c38403a10c6a9eabd5e775",
+          "bytes": 5128
+        }
+      },
+      "4": {
+        "X_train.npy": {
+          "sha256": "9b8f82b5232ffe6547afc93d1d481b92fd8685dc1c5bce44a22ac1287d8c3e00",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "ad0eb6f06176460f0451d1bc2a65636292c901f899e4e591117f6c2bcff8444f",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "b14ce2c55e556fc6170e7a8913ac4de7541bc360374778c02cd0392c8166fd94",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "278ddf5ecb362c063b34f031243569497f08e3b29d2db8c4eda8e3bc67990c57",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "e0e4444c26c9fe257d6745ead336a340930b1ad60209e8bfef6b9536bd1b0c18",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "06c7f4799408d72b020916d55e405035f464297b8dab55a1a6b6a21ff3a51605",
+          "bytes": 5128
+        }
+      },
+      "5": {
+        "X_train.npy": {
+          "sha256": "73ad8ee4b1eb8b873dce13ea280a4c1d1819adefefe7cda789f20fcd27293579",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "d05ecf38c706d8ef5264416a0b433e23b9d27fcd3f98b21808d1e80448fe7e02",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "8ad9ffd0350eae371d4facd165e7a45ab5deb9fadf59984e9447aa504f11a8b8",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "078d8ba07ac94e2882bde17b0c532452442e95268d4f1dd441a22d3822325086",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "2d1c00f678a799461817232960ae8f90aa4b62984d7643b1e0d07a2f92e2fde6",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "1a8e0857190ad31f2f2a8773c10bb3664b921d1136953429203505308cc2b32c",
+          "bytes": 5128
+        }
+      },
+      "6": {
+        "X_train.npy": {
+          "sha256": "77acfb77d60abcf334543d3b75996db3110c1161293f85addf3ff44f9e06087b",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "02e7a0692c7d85582f600afd07119a1a0f5cbf4517c2fc0185a0c74ca5b44588",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "f27829f9871fcff123117d93135a9d495b20cfef26b528b0cfaefcadbfc475a2",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "223fa5a67410404d39ea0c641de63d2e3c741a994f29e70558bd07924f95dc33",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "ada54a947ef0d849bc211dc788e5cea339891603fdd3d4a4e42d7568d3830f34",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "f9c6d766f44b01153ed4803a27ed8d00002a657debad067b7e19a70f2aa284c3",
+          "bytes": 5128
+        }
+      },
+      "7": {
+        "X_train.npy": {
+          "sha256": "318647e7674a406cec1f7deb5f2fcabb57a6d99d143f546bd611241c0f611089",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "d38fb7b14bea608f93a1f0c9ee22ac80e4173e913ba91909c87c3e18e2e06775",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "92178dbce1bf4c6ac0c5b8786fa6d44558ad544896012dabda8f9207c5129027",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "86f463af0ae7798a2fdc4e5a70246cb3fd0d94a55a2cc91cc3dce372da6d44c5",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "15417efad33c89ccc9c5372d3424067f245722dfc0266ac6167e11c36132ca34",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "a71f6d13403b3d7e1c66c8cdec34bd9a1a1673d6bc8e724469c1536eff9749d9",
+          "bytes": 5128
+        }
+      },
+      "8": {
+        "X_train.npy": {
+          "sha256": "a6d302904509f14457dbb260bee3bd7f9b22f37886154d8c4dbb1a9e0a73d7d2",
+          "bytes": 50000128
+        },
+        "Y_ID_train.npy": {
+          "sha256": "faae8d996cd73ec5df21d9346de06a5913405a83c75cc17a6d7c20343b842679",
+          "bytes": 200128
+        },
+        "plaintexts_train.npy": {
+          "sha256": "33f06d7e035bb2c48882f66b6b39db4a7800f4de35549ab1b6a9b37421c6dea9",
+          "bytes": 25128
+        },
+        "X_attack.npy": {
+          "sha256": "aa62b3bbacfe9d095c0513eef55f98bcf46dacb3a21aaf7cfae16d04d7040535",
+          "bytes": 10000128
+        },
+        "Y_ID_attack.npy": {
+          "sha256": "450b7b36aa9c66397863189dcb6cfc557487e3f4b1ac4d60bc9a38f66a422777",
+          "bytes": 40128
+        },
+        "plaintexts_attack.npy": {
+          "sha256": "72744b1211baf842a7f4f9ed9f6c2b0e0b4cb762ccfa508b3bdde3d9550b7332",
+          "bytes": 5128
+        }
+      }
+    }
+  },
+  "training": {
+    "steps": 10000,
+    "save_steps": [
+      125,
+      500,
+      2000,
+      5000,
+      10000
+    ],
+    "batch_size": 50,
+    "target_budget": 20000,
+    "encoder_lr": 0.001,
+    "cdpa_lr": 0.0001,
+    "discriminator_lr": 0.0001,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "utla_mmd_encoder_weight": 2.0,
+    "utla_mmd_earlier_weight": 0.05,
+    "utla_adversarial_weight": 1.0,
+    "cdpa_mmd_weight": 0.1,
+    "cdpa_grad_clip": 1.0,
+    "alpa_adversarial_weight": 0.05
+  },
+  "tasks": [
+    {
+      "index": 0,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4301,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 1,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4302,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 2,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4303,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 3,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4304,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 4,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4305,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 5,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4306,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 6,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4307,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 7,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 1,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "3b83f4d04a6a9be84f776f7e1d81bec11c54511f456e4618b307139f150863fa",
+      "seed": 4308,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 8,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4401,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 9,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4402,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 10,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4403,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 11,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4404,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 12,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4405,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 13,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4406,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 14,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4407,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 15,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 2,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "7530a6b21bee28496e10934235b44671897d8bd5216b67135a9292a7de317025",
+      "seed": 4408,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 16,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4501,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 17,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4502,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 18,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4503,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 19,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4504,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 20,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4505,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 21,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4506,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 22,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4507,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 23,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 3,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "b9b7998aa767d2932718b34719602b8504c264641b506e0b8d2524b50b12439f",
+      "seed": 4508,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 24,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4601,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 25,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4602,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 26,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4603,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 27,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4604,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 28,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4605,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 29,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4606,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 30,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4607,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 31,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 4,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+      "seed": 4608,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 32,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4701,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 33,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4702,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 34,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4703,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 35,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4704,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 36,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4705,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 37,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4706,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 38,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4707,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 39,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 5,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "d90aafbc6e02e14b8ff9d3ba03a267a8d9c272ada1a58c3b582af27c4beddd61",
+      "seed": 4708,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 40,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4801,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 41,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4802,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 42,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4803,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 43,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4804,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 44,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4805,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 45,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4806,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 46,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4807,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 47,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 6,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "a4c3adfd97e469eb9be444757e3bc96611fb13c3dcef5cfc3a3c63d8502126dc",
+      "seed": 4808,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 48,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4901,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 49,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4902,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 50,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4903,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 51,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4904,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 52,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4905,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 53,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4906,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 54,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4907,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 55,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 7,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "9e036f159f46bf0761ae35274d2b4511159aad4585f27795f73166dd1315b4ab",
+      "seed": 4908,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 56,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 1,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5001,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 57,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 2,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5002,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 58,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 3,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5003,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 59,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 4,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5004,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 60,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 5,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5005,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 61,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 6,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5006,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 62,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 7,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5007,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    },
+    {
+      "index": 63,
+      "method": "utla",
+      "source_modality": "Power",
+      "source_device": 8,
+      "target_modality": "Power",
+      "target_device": 8,
+      "source_state_sha256": "8c004f3a0404d83109611dbc2064d67ba2f4f6cfade337b39677ff15df417567",
+      "seed": 5008,
+      "target_budget": 20000,
+      "start": "copy",
+      "perturbation": "clean"
+    }
+  ]
+}

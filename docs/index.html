@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0810" />
+    <meta name="theme-color" content="#fbf8f4" />
     <meta name="description" content="UTLA is an unsupervised side-channel transfer learning attack across devices, leakage modalities, and implementations." />
     <meta property="og:title" content="Attack from Shadows — UTLA" />
     <meta property="og:description" content="Unsupervised side-channel transfer learning across devices and modalities. AsiaCCS 2026." />
@@ -16,15 +16,15 @@
     <meta name="twitter:image" content="https://noisyor.github.io/UTLA-Cross-Domain/assets/og-v5.png" />
     <meta name="twitter:image:alt" content="Attack from Shadows: unsupervised side-channel transfer learning" />
     <title>Attack from Shadows — UTLA</title>
-    <link rel="icon" href="assets/favicon-v4.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="assets/logo-mark-v4.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261127i" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="Attack from Shadows home"><img class="brand-mark" src="assets/logo-mark-v3.png" alt="" width="48" height="48" /><span class="brand-copy"><strong>Attack from Shadows</strong><small>Cross-domain side channels</small></span></a>
+        <a class="brand" href="index.html" aria-label="Attack from Shadows home"><img class="brand-mark" src="assets/logo-mark-v4.svg" alt="" width="54" height="54" /><span class="brand-copy"><strong>Attack from Shadows</strong><small>Cross-domain side channels</small></span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Toggle navigation</span><i></i><i></i></button>
         <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
           <a href="index.html" aria-current="page">Overview</a>
@@ -48,23 +48,26 @@
             <a class="button button-secondary" href="approach.html">See how UTLA works</a>
           </div>
         </div>
-        <div class="system-visual" aria-label="A labeled source signal and an unlabeled target signal use separate encoders with a shared classifier">
-          <div class="visual-label">Cross-domain attack model</div>
-          <div class="domain source-domain">
-            <span>Source domain</span><strong>Labeled traces</strong>
-            <div class="trace-plot" aria-hidden="true"><canvas class="trace-canvas" data-trace="source"></canvas><span>sample index →</span></div>
+        <figure class="hero-diagram" aria-labelledby="hero-diagram-title">
+          <div class="hero-diagram-header"><div><span>Cross-device attack scenario</span><h2 id="hero-diagram-title">Profile one device. Attack another.</h2></div><small>SAKURA-AES → XMEGA</small></div>
+          <div class="scenario-grid">
+            <div class="scenario-domain scenario-source">
+              <div class="scenario-stage"><span>01 / Profile</span><strong>Known-key source</strong></div>
+              <div class="scenario-device"><div class="scenario-icon"><img src="assets/fpga-board.svg" alt="" width="148" height="104" /></div><div class="scenario-device-copy"><strong>SAKURA-AES FPGA</strong><span>Power measurements</span></div></div>
+              <div class="scenario-signal"><div class="trace-plot" aria-hidden="true"><canvas class="trace-canvas" data-trace="source"></canvas><span>trace samples →</span></div><div><strong>Labeled traces</strong><span>Leakage classes available</span></div></div>
+              <div class="scenario-action">Train the source model</div>
+            </div>
+            <div class="scenario-crossing"><span class="crossing-kicker">Hardware + modality shift</span><div class="crossing-arrow" aria-hidden="true"><span></span></div><strong>Transfer the leakage task</strong><span class="crossing-method">ADDA + MMD alignment</span><small>Without target labels</small></div>
+            <div class="scenario-domain scenario-target">
+              <div class="scenario-stage"><span>02 / Attack</span><strong>Unknown-key target</strong></div>
+              <div class="scenario-device"><div class="scenario-icon"><img src="assets/mcu-em-board.svg" alt="" width="148" height="104" /></div><div class="scenario-device-copy"><strong>XMEGA MCU</strong><span>EM measurements</span></div></div>
+              <div class="scenario-signal"><div class="trace-plot" aria-hidden="true"><canvas class="trace-canvas" data-trace="target"></canvas><span>trace samples →</span></div><div><strong>Unlabeled traces</strong><span>Leakage classes unavailable</span></div></div>
+              <div class="scenario-action">Adapt using target traces</div>
+            </div>
           </div>
-          <div class="model-path" aria-hidden="true">
-            <div><span><math aria-label="E sub p"><msub><mi>E</mi><mi>p</mi></msub></math></span><small>Source encoder</small></div>
-            <b>ADDA + MMD</b>
-            <div><span><math aria-label="C sub p"><msub><mi>C</mi><mi>p</mi></msub></math></span><small>Shared classifier</small></div>
-          </div>
-          <div class="domain target-domain">
-            <span>Target domain</span><strong>Unlabeled traces</strong>
-            <div class="trace-plot" aria-hidden="true"><canvas class="trace-canvas" data-trace="target"></canvas><span>sample index →</span></div>
-          </div>
-          <div class="visual-outcome"><span>Target key rank</span><strong><math aria-label="guessing entropy equals one"><mrow><mtext>GE</mtext><mo>=</mo><mn>1</mn></mrow></math></strong></div>
-        </div>
+          <div class="scenario-result"><span class="result-key" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2.5"/><path d="m15.5 15.5 10 10m-4-4 3-3m-6 0 3-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><span>Passive attack on the target</span><strong>Rank key guesses → recover the unknown key</strong></div></div>
+          <figcaption>The waveform shapes are schematic. This route illustrates transfer from FPGA power measurements to MCU electromagnetic measurements.</figcaption>
+        </figure>
       </section>
 
       <section class="section section-tint">
@@ -91,16 +94,15 @@
             <article><span>MCU power → x86 cache</span><strong>435</strong><p>traces to reach <math aria-label="guessing entropy equals one"><mrow><mtext>GE</mtext><mo>=</mo><mn>1</mn></mrow></math></p></article>
             <article><span>Masked + shuffled → masked AES</span><strong>1,519</strong><p>traces to reach <math aria-label="guessing entropy equals one"><mrow><mtext>GE</mtext><mo>=</mo><mn>1</mn></mrow></math></p></article>
           </div>
-          <p class="boundary-note"><strong>Important boundary:</strong> UTLA does not make every transfer possible. Cache timing → SAKURA-AES did not converge, matching its severe geometric mismatch.</p>
         </div>
       </section>
 
       <section class="section page-shell callout">
-        <div><p class="eyebrow">Public artifact</p><h2>Reproduce the attacks from the repository.</h2><p>Dataset-specific folders document data layouts, profiling commands, transfer entry points, and generated outputs.</p></div>
-        <div class="button-row"><a class="button button-primary" href="reproduce.html">Start reproducing</a><a class="button button-secondary" href="https://github.com/noisyor/UTLA-Cross-Domain">Browse GitHub <span aria-hidden="true">↗</span></a></div>
+        <div><p class="eyebrow">Public artifact</p><h2>Explore the code and datasets.</h2><p>Find the transfer scripts and dataset instructions in the public repository.</p></div>
+        <div class="button-row"><a class="button button-primary" href="reproduce.html">View the artifact</a><a class="button button-secondary" href="https://github.com/noisyor/UTLA-Cross-Domain">Browse GitHub <span aria-hidden="true">↗</span></a></div>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="page-shell footer-grid"><div><a class="brand" href="index.html" aria-label="Attack from Shadows home"><img class="brand-mark" src="assets/logo-mark-v3.png" alt="" width="48" height="48" /><span class="brand-copy"><strong>Attack from Shadows</strong><small>Cross-domain side channels</small></span></a><p>Unsupervised side-channel transfer learning across devices and modalities.</p></div><div><strong>Project</strong><a href="approach.html">Approach</a><a href="evidence.html">Evidence</a><a href="reproduce.html">Reproduce</a></div><div><strong>Publication</strong><a href="https://doi.org/10.1145/3779208.3805969">AsiaCCS 2026 paper ↗</a><a href="https://github.com/noisyor/UTLA-Cross-Domain">Source code ↗</a></div></div><div class="page-shell footer-bottom"><span>© 2026 UTLA Research Project</span><span>Roy · Zhang · Ding · Fei</span></div></footer>
+    <footer class="site-footer"><div class="page-shell footer-grid"><div><a class="brand" href="index.html" aria-label="Attack from Shadows home"><img class="brand-mark" src="assets/logo-mark-v4.svg" alt="" width="54" height="54" /><span class="brand-copy"><strong>Attack from Shadows</strong><small>Cross-domain side channels</small></span></a><p>Unsupervised side-channel transfer learning across devices and modalities.</p></div><div><strong>Project</strong><a href="approach.html">Approach</a><a href="evidence.html">Evidence</a><a href="reproduce.html">Reproduce</a></div><div><strong>Publication</strong><a href="https://doi.org/10.1145/3779208.3805969">AsiaCCS 2026 paper ↗</a><a href="https://github.com/noisyor/UTLA-Cross-Domain">Source code ↗</a></div></div><div class="page-shell footer-bottom"><span>© 2026 UTLA Research Project</span><span>Roy · Zhang · Ding · Fei</span></div></footer>
   </body>
 </html>

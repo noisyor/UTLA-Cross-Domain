@@ -21,6 +21,10 @@ import params
 from sklearn.decomposition import PCA
 import h5py
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 # main
 set_UTLA_train= int(sys.argv[1])
 source_device= int(sys.argv[2]) 
@@ -370,7 +374,7 @@ def UTLA_train(epoch, atn_target, atn_profile, critic):
         _,feat_t,feat_tm1,feat_tm2 = atn_target(target_data)
 
         # predict on discriminator
-        pred_t_enctrain = critic(feat_t.detach())
+        pred_t_enctrain = critic(feat_t)
 
         # prepare fake labels
         fake_label_t = make_variable((torch.ones(pred_t_enctrain.size(0)).long()).cuda())

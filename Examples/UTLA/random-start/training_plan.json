@@ -1,0 +1,30 @@
+{
+  "training": {
+    "epochs": 25,
+    "steps_per_epoch": 400,
+    "batch_size": 50,
+    "encoder_lr": 0.001,
+    "encoder_momentum": 0.9,
+    "discriminator_lr": 0.0001,
+    "discriminator_momentum": 0.9,
+    "weight_decay": 0.0005,
+    "critic_hidden": 64,
+    "objective": {
+      "ADDA": 1,
+      "MMD_features_4": 2,
+      "MMD_features_3": 0.05
+    },
+    "normalization_buffers": "Source BN running buffers retained at initialization; updated three times per training step, matching native discriminator/encoder/post-update forwards.",
+    "save_epochs": [
+      1,
+      5,
+      10,
+      20,
+      25
+    ],
+    "second_mmd_location": "features_3, 256-dimensional preceding encoder block",
+    "source_model_kind": "Latest UTLA-Cross-Domain EM1 source, model_state_dict extracted; optimizer state ignored",
+    "target_forwards_per_step": 3
+  },
+  "initialization": "Latest script policy: load complete source state, rerandomize all four encoder blocks (Kaiming-normal SELU, Conv/BN bias1 and BN scale1), retain source BN running buffers and complete classifier. No target-trained state."
+}

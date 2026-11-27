@@ -21,6 +21,10 @@ import params
 from sklearn.decomposition import PCA
 import h5py
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 # main
 set_UTLA_train= int(sys.argv[1])
 source_device= int(sys.argv[2]) 

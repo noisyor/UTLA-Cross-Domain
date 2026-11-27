@@ -1,0 +1,185 @@
+{
+  "purpose": "One parameterized public script per cross-dataset UTLA transfer route",
+  "route_count": 7,
+  "routes": [
+    {
+      "id": "sakura-to-xmega-em",
+      "script": "Sakura-AES/UTLA_from_Sakura_to_XMEGA-EM.py",
+      "source_devices": [
+        1,
+        2,
+        3
+      ],
+      "target_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "arguments": [
+        "1",
+        "{source}",
+        "{target}"
+      ],
+      "source_script": "Sakura-AES/Source_Profiling.py",
+      "source_arguments": [
+        "1",
+        "{source}"
+      ]
+    },
+    {
+      "id": "sakura-to-xmega-power",
+      "script": "Sakura-AES/UTLA_from_Sakura_to_XMEGA-Power.py",
+      "source_devices": [
+        1,
+        2,
+        3
+      ],
+      "target_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "arguments": [
+        "1",
+        "{source}",
+        "{target}"
+      ],
+      "source_script": "Sakura-AES/Source_Profiling.py",
+      "source_arguments": [
+        "1",
+        "{source}"
+      ]
+    },
+    {
+      "id": "ascadv1-to-xmega-em",
+      "script": "ASCADv1-variable-key/ASCADV1_XMEGA_EM_Transfer_UTLA.py",
+      "source_devices": [
+        1
+      ],
+      "target_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "arguments": [
+        "1",
+        "{source}",
+        "{target}"
+      ],
+      "source_script": "ASCADv1-variable-key/Source_Profiling.py",
+      "source_arguments": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "ascadv1-to-ascad-fixed",
+      "script": "ASCADv1-variable-key/ASCADV1_to_ASCAD_Transfer_UTLA.py",
+      "source_devices": [
+        1
+      ],
+      "target_devices": [
+        1,
+        2,
+        3
+      ],
+      "arguments": [
+        "1",
+        "{source}",
+        "{target}"
+      ],
+      "source_script": "ASCADv1-variable-key/Source_Profiling.py",
+      "source_arguments": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "ascadv2-to-ascadv1",
+      "script": "ASCADv2/ASCADV2_to_ASCADV1_Transfer_UTLA.py",
+      "source_devices": [
+        1
+      ],
+      "target_devices": [
+        1
+      ],
+      "arguments": [
+        "1",
+        "{source}",
+        "{target}",
+        "0",
+        "0"
+      ],
+      "source_script": "ASCADv2/Source_Profiling.py",
+      "source_arguments": [
+        "1"
+      ]
+    },
+    {
+      "id": "x86-to-xmega-power",
+      "script": "x86-Cache/x86_XMEGA_cross_UTLA.py",
+      "source_devices": [
+        1
+      ],
+      "target_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "arguments": [
+        "1",
+        "{source}",
+        "{target}"
+      ],
+      "source_script": "x86-Cache/Source_Profiling.py",
+      "source_arguments": [
+        "1"
+      ]
+    },
+    {
+      "id": "ches-to-xmega-power",
+      "script": "CHES-2025/UTLA_from_CHES_to_XMEGA-Power.py",
+      "source_devices": [
+        1
+      ],
+      "target_devices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "arguments": [
+        "--mode",
+        "transfer",
+        "--device",
+        "{target}"
+      ],
+      "source_script": "CHES-2025/Source_profiling.py",
+      "source_arguments": []
+    }
+  ]
+}

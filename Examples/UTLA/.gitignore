@@ -1,0 +1,4 @@
+!*.pth
+work/
+Data/
+__pycache__/

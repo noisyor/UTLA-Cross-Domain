@@ -1,0 +1,162 @@
+{
+  "created_utc": "2026-10-19T16:52:01.557035+00:00",
+  "method": "matched-source three-block UTLA port with repaired adversarial gradient",
+  "models": {
+    "1": {
+      "path": "source_models/source1.pth",
+      "sha256": "6a908a39351ac29a3d07edf0b844b93c9a50ee533e82e0d062140eb48e1d1eda"
+    },
+    "2": {
+      "path": "source_models/source2.pth",
+      "sha256": "2aa65703265e4f7fb13125a3f923f56553bfe0374dfc06b2cc9548b9cfa326f2"
+    },
+    "3": {
+      "path": "source_models/source3.pth",
+      "sha256": "1de1af7dcd9fb23d8c0e1f4b84e8f69512d08dd646fa1c543a64e56c7110054c"
+    }
+  },
+  "inputs": {
+    "1/X_train.npy": {
+      "path": "Sakura-AES/Data/device1/X_train.npy",
+      "sha256": "4343a38ae38c5f350f5857798e88dfb3a71e0680876055923b63097dddc4b79a"
+    },
+    "1/X_attack.npy": {
+      "path": "Sakura-AES/Data/device1/X_attack.npy",
+      "sha256": "0d3c4d36dabc766b7e86657f6e7018003a8ce0d7c3d50517cf5ba8b8531e8d01"
+    },
+    "target1_200": {
+      "path": "trace_only/target1_200.npy",
+      "sha256": "0977997e37bac43e5278a8313546e5bab6f22828c1a32bfcbfd9553dc18f7c99",
+      "shape": [
+        200,
+        1000
+      ]
+    },
+    "2/X_train.npy": {
+      "path": "Sakura-AES/Data/device2/X_train.npy",
+      "sha256": "8666cc3210af503718be7071692c841f51230062844d8913dc9a82c24b900a48"
+    },
+    "2/X_attack.npy": {
+      "path": "Sakura-AES/Data/device2/X_attack.npy",
+      "sha256": "c7df7af0b5abc208a64dd63d89d517b70ea9076553117e8bb0396f84e9052340"
+    },
+    "target2_200": {
+      "path": "trace_only/target2_200.npy",
+      "sha256": "176b9a57bb3c076310440c98860faa46da669284d42f7c41235a7b271fbdc175",
+      "shape": [
+        200,
+        1000
+      ]
+    },
+    "3/X_train.npy": {
+      "path": "Sakura-AES/Data/device3/X_train.npy",
+      "sha256": "dd07d82ac869c4814162ce5096def701bdf4bdeb2df1685e4b6440a9fd51ce0c"
+    },
+    "3/X_attack.npy": {
+      "path": "Sakura-AES/Data/device3/X_attack.npy",
+      "sha256": "c88f935c405343a9056ac249a6158bd1519f7cb28693c3384756c0b3cd321d9a"
+    },
+    "target3_200": {
+      "path": "trace_only/target3_200.npy",
+      "sha256": "0ff99fc0c635b1b19676f1029d16bfd693281928556432b544d054dc8b9b0540",
+      "shape": [
+        200,
+        1000
+      ]
+    },
+    "1/ciphertexts_attack.npy": {
+      "path": "Sakura-AES/Data/device1/ciphertexts_attack.npy",
+      "sha256": "38f1248bc93c2cc395eb4a05639d8550bb06d9a8291af82d68236fd4e7cbb02e",
+      "shape": [
+        9900,
+        16
+      ]
+    },
+    "2/ciphertexts_attack.npy": {
+      "path": "Sakura-AES/Data/device2/ciphertexts_attack.npy",
+      "sha256": "951f82f5bb4d89f684be5e242c5d6aea0374ec90f3ef349c34a2516529559e0c",
+      "shape": [
+        9900,
+        16
+      ]
+    },
+    "3/ciphertexts_attack.npy": {
+      "path": "Sakura-AES/Data/device3/ciphertexts_attack.npy",
+      "sha256": "6d91fa7f386b3d56ccc74ff08e9534f6536490cc2cf1853d659f6c51433cd0ae",
+      "shape": [
+        9900,
+        16
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "source": 1,
+      "target": 2
+    },
+    {
+      "source": 1,
+      "target": 3
+    },
+    {
+      "source": 2,
+      "target": 1
+    },
+    {
+      "source": 2,
+      "target": 3
+    },
+    {
+      "source": 3,
+      "target": 1
+    },
+    {
+      "source": 3,
+      "target": 2
+    }
+  ],
+  "training": {
+    "epochs": 20,
+    "batch_size": 50,
+    "source_rows": [
+      0,
+      85000
+    ],
+    "target_attack_rows": [
+      0,
+      200
+    ],
+    "source_steps_per_epoch": 1700,
+    "total_updates": 34000,
+    "source_seed": 42,
+    "target_stream_seed": 43,
+    "torch_seed": 42,
+    "critic_lr": 1e-05,
+    "encoder_lr": 0.001,
+    "weight_decay": 0.0005,
+    "momentum": 0.9,
+    "lambda_encoder_mmd": 0.05,
+    "lambda_earlier_mmd": 2.0,
+    "schedule": "epochs 16..20 reset both SGD optimizers each epoch at base lr/10, as live Sakura code",
+    "target_batchnorm": "training mode, three forwards per update as live Sakura code",
+    "target_recycling": "reshuffle and cycle four target batches to consume each full source epoch",
+    "selection": "final epoch 20; no target-metric selection"
+  },
+  "assessment": {
+    "transfer_rows": [
+      200,
+      9600
+    ],
+    "diagonal_rows": [
+      0,
+      9900
+    ],
+    "shuffle_seed": 19019,
+    "trials": 100,
+    "count_grid": "1,6,...,4996",
+    "score": "descending sum of log softmax probabilities + 1e-40"
+  },
+  "source_script_sha256": "cc0c049f143529369472b93815a1ed10226e46ad03c504dd032da2fe5d46c6a3",
+  "params_sha256": "bfeb1589091f8cba2a6ff5c9056cf7e5ad495b7ad3ac7d31c8842ee5c6a76381",
+  "cdpa_matrix_sha256": "cef086244247ba6da7f50a2cafc56bea9477ca25ea8b274194a63e4a01de0286"
+}

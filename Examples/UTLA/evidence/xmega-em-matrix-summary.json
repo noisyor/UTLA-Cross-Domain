@@ -1,0 +1,476 @@
+{
+  "cross_device_pairs": 56,
+  "finite_nge": 56,
+  "finite_nge_min": 18,
+  "finite_nge_median": 31.0,
+  "finite_nge_max": 157,
+  "nge_below_50": 46,
+  "one_key_recovery": 56,
+  "no_adaptation_one_key_recovery": 21,
+  "no_worse_than_both": 36,
+  "failed_pairs": [],
+  "versus": {
+    "cdpa": {
+      "utla_lower": 37,
+      "other_lower": 18,
+      "equal": 1,
+      "neither_crossed": 0
+    },
+    "alpa": {
+      "utla_lower": 49,
+      "other_lower": 6,
+      "equal": 1,
+      "neither_crossed": 0
+    }
+  },
+  "cells": [
+    {
+      "source": 1,
+      "target": 1,
+      "nge": 19,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 1,
+      "target": 2,
+      "nge": 62,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 1,
+      "target": 3,
+      "nge": 30,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "nge": 78,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "nge": 22,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 1,
+      "target": 6,
+      "nge": 30,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "nge": 22,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 1,
+      "target": 8,
+      "nge": 25,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 2,
+      "target": 1,
+      "nge": 22,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 2,
+      "target": 2,
+      "nge": 21,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 2,
+      "target": 3,
+      "nge": 20,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 2,
+      "target": 4,
+      "nge": 34,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 2,
+      "target": 5,
+      "nge": 28,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "nge": 24,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 2,
+      "target": 7,
+      "nge": 20,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 2,
+      "target": 8,
+      "nge": 27,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 3,
+      "target": 1,
+      "nge": 45,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 3,
+      "target": 2,
+      "nge": 48,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 3,
+      "target": 3,
+      "nge": 36,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 3,
+      "target": 4,
+      "nge": 97,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 3,
+      "target": 5,
+      "nge": 59,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 3,
+      "target": 6,
+      "nge": 47,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 3,
+      "target": 7,
+      "nge": 34,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 3,
+      "target": 8,
+      "nge": 42,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 4,
+      "target": 1,
+      "nge": 85,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 4,
+      "target": 2,
+      "nge": 157,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 4,
+      "target": 3,
+      "nge": 29,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 4,
+      "target": 4,
+      "nge": 19,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 4,
+      "target": 5,
+      "nge": 27,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "nge": 124,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 4,
+      "target": 7,
+      "nge": 94,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 4,
+      "target": 8,
+      "nge": 37,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 5,
+      "target": 1,
+      "nge": 24,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 5,
+      "target": 2,
+      "nge": 64,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 5,
+      "target": 3,
+      "nge": 45,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 5,
+      "target": 4,
+      "nge": 39,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 5,
+      "target": 5,
+      "nge": 19,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 5,
+      "target": 6,
+      "nge": 56,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 5,
+      "target": 7,
+      "nge": 45,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 5,
+      "target": 8,
+      "nge": 32,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 6,
+      "target": 1,
+      "nge": 24,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 6,
+      "target": 2,
+      "nge": 28,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 6,
+      "target": 3,
+      "nge": 26,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 6,
+      "target": 4,
+      "nge": 47,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 6,
+      "target": 5,
+      "nge": 24,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 6,
+      "target": 6,
+      "nge": 23,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "nge": 18,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 6,
+      "target": 8,
+      "nge": 29,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 7,
+      "target": 1,
+      "nge": 20,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 7,
+      "target": 2,
+      "nge": 31,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 7,
+      "target": 3,
+      "nge": 28,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 7,
+      "target": 4,
+      "nge": 35,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 7,
+      "target": 5,
+      "nge": 27,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 7,
+      "target": 6,
+      "nge": 23,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 7,
+      "target": 7,
+      "nge": 17,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 7,
+      "target": 8,
+      "nge": 31,
+      "true_key_rank": 1,
+      "selected_key": 8
+    },
+    {
+      "source": 8,
+      "target": 1,
+      "nge": 27,
+      "true_key_rank": 1,
+      "selected_key": 1
+    },
+    {
+      "source": 8,
+      "target": 2,
+      "nge": 31,
+      "true_key_rank": 1,
+      "selected_key": 2
+    },
+    {
+      "source": 8,
+      "target": 3,
+      "nge": 31,
+      "true_key_rank": 1,
+      "selected_key": 3
+    },
+    {
+      "source": 8,
+      "target": 4,
+      "nge": 31,
+      "true_key_rank": 1,
+      "selected_key": 4
+    },
+    {
+      "source": 8,
+      "target": 5,
+      "nge": 24,
+      "true_key_rank": 1,
+      "selected_key": 5
+    },
+    {
+      "source": 8,
+      "target": 6,
+      "nge": 32,
+      "true_key_rank": 1,
+      "selected_key": 6
+    },
+    {
+      "source": 8,
+      "target": 7,
+      "nge": 29,
+      "true_key_rank": 1,
+      "selected_key": 7
+    },
+    {
+      "source": 8,
+      "target": 8,
+      "nge": 16,
+      "true_key_rank": 1,
+      "selected_key": 8
+    }
+  ]
+}

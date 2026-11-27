@@ -1,0 +1,27 @@
+{
+  "X_attack.npy": {
+    "bytes": 10000128,
+    "sha256": "6a8c06b481b2fc9d7415b8a3a174c48dab3fee48a2af716a64affb7d50c235c3",
+    "shape": [
+      5000,
+      500
+    ],
+    "dtype": "float32"
+  },
+  "Y_ID_attack.npy": {
+    "bytes": 40128,
+    "sha256": "9a676398ef2a28540b68ec0e1ffc9e8ee56e41ccf194173db9c13d2f0077d467",
+    "shape": [
+      5000
+    ],
+    "dtype": "float64"
+  },
+  "plaintexts_attack.npy": {
+    "bytes": 5128,
+    "sha256": "5cdd17d109779935e8bbb7063dc2781c35a7d95609d9dbfd53ff441087ec03f7",
+    "shape": [
+      5000
+    ],
+    "dtype": "uint8"
+  }
+}

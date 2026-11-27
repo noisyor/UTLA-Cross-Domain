@@ -20,6 +20,10 @@ import sys
 import params
 from sklearn.decomposition import PCA
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 # main
 set_UTLA_train= int(sys.argv[1])
 source_device= int(sys.argv[2]) 
@@ -355,7 +359,7 @@ def UTLA_train(epoch, atn_target, atn_profile, critic):
         _,feat_t,feat_tm1,feat_tm2 = atn_target(target_data)
 
         # predict on discriminator
-        pred_t_enctrain = critic(feat_t.detach())
+        pred_t_enctrain = critic(feat_t)
 
         # prepare fake labels
         fake_label_t = make_variable((torch.ones(pred_t_enctrain.size(0)).long()).cuda())
@@ -767,7 +771,6 @@ if(set_UTLA_train==1):
     UTLA_profile_model.load_state_dict(model_dict)
 
     #initialization-target
-    #checkpoint_target = torch.load('./models/pre-trained_device_{}_{}.pth'.format(source_device_id, target_device_id),weights_only=True)
     checkpoint_target = torch.load('./models/pre-trained_device{}.pth'.format(source_device_id),weights_only=True)
     model_dict = checkpoint_target['model_state_dict']
     #UTLA_training_model.load_state_dict(model_dict)

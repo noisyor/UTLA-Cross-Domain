@@ -1,0 +1,25 @@
+{
+  "task": {
+    "source": 2,
+    "target": 1
+  },
+  "status": "completed",
+  "completed": true,
+  "start_utc": "2026-10-19T16:56:56.159992+00:00",
+  "driver_sha256": "d6cc6e029a9b947251ea885fd1584d7a8441101e70273f2b3ace99e992a99ca2",
+  "common_sha256": "7d3fe565ea2d9e08ff73fbba4fc3b61587168f45e9b9c7621a17e0d433200db7",
+  "plan_sha256": "adb00f819887ba9450fa56eb450d3d4fde3f83f6ee0626b43d1b49980ceb3144",
+  "torch": "1.12.1+cu113",
+  "gpu": "NVIDIA TITAN RTX",
+  "target_labels_loaded": false,
+  "attack_assessment_performed_during_training": false,
+  "end_utc": "2026-10-19T17:01:30.314141+00:00",
+  "updates": 34000,
+  "epochs": 20,
+  "source_model_sha256": "2aa65703265e4f7fb13125a3f923f56553bfe0374dfc06b2cc9548b9cfa326f2",
+  "final_model_sha256": "9f542e6704f4a62779220a7bfd04aa4531ba2d30090cff4213d3a2b34cf07012",
+  "source_unchanged": true,
+  "classifier_unchanged": true,
+  "initial_target_equal_source": true,
+  "cached_source_features_match_fresh": true
+}

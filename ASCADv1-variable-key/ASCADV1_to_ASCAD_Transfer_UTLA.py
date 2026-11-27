@@ -22,6 +22,10 @@ from sklearn.decomposition import PCA
 import h5py
 import numpy as np
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 def make_variable(tensor, volatile=False):
     """Convert Tensor to Variable."""
     if torch.cuda.is_available():
@@ -366,7 +370,7 @@ def UTLA_train(epoch, atn_target, atn_profile, critic):
         _,feat_t,feat_tm1, feat_tm2 = atn_target(target_data)
 
         # predict on discriminator
-        pred_t_enctrain = critic(feat_t.detach())
+        pred_t_enctrain = critic(feat_t)
 
         # prepare fake labels
         fake_label_t = make_variable((torch.ones(pred_t_enctrain.size(0)).long()).cuda())
@@ -820,7 +824,6 @@ if(set_UTLA_train==1):
 
     #initialization-target
     checkpoint_target = torch.load(source_checkpoint, weights_only=True)
-    #checkpoint_target = torch.load('./models/UTLA-final_ASCADv0_device{}_to_{}.pth'.format(source_device_id, target_device_id),weights_only=True)
     model_dict = checkpoint_target['model_state_dict']
     #UTLA_training_model.load_state_dict(model_dict) 
     # # Include all classifiers: classifier_1, classifier_2, classifier_3, classifier_4, final_classifier

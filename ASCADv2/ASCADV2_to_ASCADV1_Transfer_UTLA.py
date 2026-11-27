@@ -22,6 +22,10 @@ from sklearn.decomposition import PCA
 import h5py
 import numpy as np
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 def make_variable(tensor, volatile=False):
     """Convert Tensor to Variable."""
     if torch.cuda.is_available():
@@ -273,7 +277,7 @@ def UTLA_train(epoch, atn_target, atn_profile, critic):
         _,feat_t,feat_tm1, feat_tm2 = atn_target(target_data)
 
         # predict on discriminator
-        pred_t_enctrain = critic(feat_t.detach())
+        pred_t_enctrain = critic(feat_t)
 
         # prepare fake labels
         fake_label_t = make_variable((torch.ones(pred_t_enctrain.size(0)).long()).cuda())
@@ -773,33 +777,17 @@ if(set_UTLA_train==1):
     model_dict = checkpoint_profile['model_state_dict']
     UTLA_profile_model.load_state_dict(model_dict)
 
-    # #initialization-target
-    # checkpoint_target = torch.load('./models/pre-trained_device_ASCADv2{}.pth'.format(source_device_id), weights_only=True)
-    # model_dict = checkpoint_target['model_state_dict']
-
-    # # Include all classifiers: classifier_1, classifier_2, classifier_3, classifier_4, final_classifier
-    # filtered_state_dict = {
-    #     k: v for k, v in model_dict.items() if any(clf in k for clf in [
-    #         'classifier_1', 
-    #         'classifier_2', 
-    #         'classifier_3', 
-    #         'classifier_4', 
-    #         'final_classifier'
-    #     ])
-    # }
-    # # Load classifier weights into the new model
-    # UTLA_training_model.load_state_dict(filtered_state_dict, strict=False)
-
-    #initialization-target
-    checkpoint_target = torch.load('../ASCADv1-variable-key/models/pre-trained_device_ASCADv1{}.pth'.format(target_device_id), weights_only=True)
-    model_dict = checkpoint_target['model_state_dict']
-    UTLA_training_model.load_state_dict(model_dict, strict=False)
-
-    # Initialize other feature layers randomly
-    # UTLA_training_model.features_1.apply(weights_init_random)
-    # UTLA_training_model.features_2.apply(weights_init_random)
-    # UTLA_training_model.features_3.apply(weights_init_random)
-    # UTLA_training_model.features_4.apply(weights_init_random)
+    # Keep the source classifier and initialize the target encoder from the declared seed.
+    classifier_state = {
+        key: value for key, value in model_dict.items()
+        if key.startswith(('classifier_', 'final_classifier.'))
+    }
+    assert classifier_state
+    UTLA_training_model.load_state_dict(classifier_state, strict=False)
+    UTLA_training_model.features_1.apply(weights_init_random)
+    UTLA_training_model.features_2.apply(weights_init_random)
+    UTLA_training_model.features_3.apply(weights_init_random)
+    UTLA_training_model.features_4.apply(weights_init_random)
 
     # # Load only matching parameters
     # encoder_pretrained = Encoder()

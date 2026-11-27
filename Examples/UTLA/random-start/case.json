@@ -1,0 +1,133 @@
+{
+  "case_id": "EM1_to_power1_random_latest",
+  "case_name": "XMEGA-EM device1 to XMEGA-Power device1",
+  "status": "RANDOM_START_CLEAN_RECIPE",
+  "source_model": {
+    "archive": "Pinned EM1 source model; exact bytes included",
+    "bytes": 123714,
+    "sha256": "0e70435c95855ca1d5f21f2ea7760eb886e8c06ab1df722512f4769cf4f3b906"
+  },
+  "source_traces": {
+    "path": "XMEGA-EM/Data/device01/X_train.npy",
+    "bytes": 150000128,
+    "sha256": "1c30769d596f868ff2e2eac2c221a3567f52063a13da6f1f2516ebefbaa0628e",
+    "rows": [
+      0,
+      20000
+    ],
+    "raw_width": 1500,
+    "normalize_full_row_before_crop": true,
+    "crop": [
+      450,
+      950
+    ]
+  },
+  "target_traces": {
+    "path": "XMEGA-Power/Data/device01/X_train.npy",
+    "bytes": 50000128,
+    "sha256": "1e17496ea19d6c42fc2c2e42335e5306e2314058eeaa8ca2d6767ef2e777af9f",
+    "rows": [
+      0,
+      20000
+    ],
+    "raw_width": 500,
+    "normalize_full_row_before_crop": true,
+    "crop": [
+      0,
+      500
+    ]
+  },
+  "model": "shared_transfer/models/model_09.py",
+  "model_sha256": "4ca4f1973e21b31fbbb03c582b8a8b5e3a9e5f73b56f0d41e96e02c0940ba67f",
+  "scientific_scope": "Random target encoder and fixed source classifier; unlabeled trace-only adaptation; fixed post-training profiling assessment.",
+  "output_files": [
+    "source_state.pth",
+    "source_traces.npy",
+    "target_traces.npy",
+    "model.py",
+    "receipt.json"
+  ],
+  "source_archive": "Pinned EM1 source model; exact bytes included",
+  "source_sha256": "0e70435c95855ca1d5f21f2ea7760eb886e8c06ab1df722512f4769cf4f3b906",
+  "rows": [
+    20000,
+    25000
+  ],
+  "target_key": 1,
+  "ge_tolerance": 1e-09,
+  "score_sign": "fixed_positive_probability",
+  "variants": [
+    "clean_no_adapt",
+    "clean_adapt"
+  ],
+  "inputs": {
+    "traces": {
+      "path": "XMEGA-Power/Data/device01/X_train.npy",
+      "bytes": 50000128,
+      "sha256": "1e17496ea19d6c42fc2c2e42335e5306e2314058eeaa8ca2d6767ef2e777af9f"
+    },
+    "labels": {
+      "path": "XMEGA-Power/Data/device01/Y_ID_train.npy",
+      "bytes": 200128,
+      "sha256": "43da1065d1837aeba5033835fffdf3a619ac3e8a3ecb0a783e7daea741c72268"
+    },
+    "plaintext": {
+      "path": "XMEGA-Power/Data/device01/plaintexts_train.npy",
+      "bytes": 25128,
+      "sha256": "099cac5cafbea8acb8a1dca381e5cbcd2a6c4ca050587d20442dc7a6bd1cf834"
+    }
+  },
+  "training": {
+    "epochs": 25,
+    "steps_per_epoch": 400,
+    "batch_size": 50,
+    "encoder_lr": 0.001,
+    "encoder_momentum": 0.9,
+    "discriminator_lr": 0.0001,
+    "discriminator_momentum": 0.9,
+    "weight_decay": 0.0005,
+    "critic_hidden": 64,
+    "objective": {
+      "ADDA": 1,
+      "MMD_features_4": 2,
+      "MMD_features_3": 0.05
+    },
+    "normalization_buffers": "Source BN running buffers retained at initialization; updated three times per training step, matching native discriminator/encoder/post-update forwards.",
+    "save_epochs": [
+      1,
+      5,
+      10,
+      20,
+      25
+    ],
+    "second_mmd_location": "features_3, 256-dimensional preceding encoder block",
+    "source_model_kind": "Latest UTLA-Cross-Domain EM1 source, model_state_dict extracted; optimizer state ignored",
+    "target_forwards_per_step": 3
+  },
+  "initialization": "Latest script policy: load complete source state, rerandomize all four encoder blocks (Kaiming-normal SELU, Conv/BN bias1 and BN scale1), retain source BN running buffers and complete classifier. No target-trained state.",
+  "execution": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "variants": [
+      "clean_no_adapt",
+      "clean_adapt"
+    ],
+    "jobs": 8,
+    "max_concurrent_gpu_jobs": 4,
+    "scope": "Clean target encoder random initialization; one fixed final epoch per seed; all outputs remain outside this example checkout."
+  },
+  "evaluation_policy": {
+    "candidate_score": "largest positive sum of class probabilities for all 256 keys",
+    "assessment": "after final epoch using separate target attack traces",
+    "selection": "no target-key-guided choice of seed, state, or score direction"
+  },
+  "provenance_note": "Pinned source model bytes and SHA-256 are included; the target encoder is initialized from a declared random seed."
+}

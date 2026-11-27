@@ -1,0 +1,448 @@
+{
+  "task": {
+    "index": 89,
+    "method": "utla",
+    "source_modality": "Power",
+    "source_device": 4,
+    "target_modality": "EM",
+    "target_device": 2,
+    "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+    "seed": 14602,
+    "target_budget": 20000,
+    "target_window_start": 450,
+    "start": "copy",
+    "perturbation": "clean"
+  },
+  "score_rule": "summed AES-candidate class probability; largest score selects one key",
+  "attack_rows": 10000,
+  "training_review_sha256": "fd5424e551512d26a3f1f00580d38491ece6ba4243b56c62c669d136396f87ea",
+  "logits_sha256": "6c985d98e37ca14925c3b82dd8968a12a3d37740bfa987768cf68111e69cb1d9",
+  "reports": [
+    {
+      "state": "no_adapt",
+      "state_sha256": "648ab343dd6b701c13c0c82d242a060e1472b429b0a01b5993e0e8b0ff1df789",
+      "class_correct": 46,
+      "positive_ge_full": 68.1187305225724,
+      "negative_ge_full": 188.8812694774276,
+      "log_likelihood_nge": {
+        "nge_paper_integer_ge1": null,
+        "nge_ge_at_most_1_01": null,
+        "ge_49": 115.49304004160392,
+        "ge_50": 115.36208316695485,
+        "ge_full": 18.386640844168156,
+        "rank_49": 106,
+        "rank_50": 131,
+        "rank_full": 1
+      },
+      "summed_probability_nge": {
+        "nge_paper_integer_ge1": null,
+        "nge_ge_at_most_1_01": null,
+        "ge_49": 122.93688643484948,
+        "ge_50": 122.88061443849216,
+        "ge_full": 68.1187305225724,
+        "rank_49": 43,
+        "rank_50": 44,
+        "rank_full": 29
+      },
+      "prefixes": {
+        "100": {
+          "positive_top_key": 73,
+          "positive_true_key_rank": 83,
+          "negative_top_key": 2,
+          "negative_true_key_rank": 1
+        },
+        "250": {
+          "positive_top_key": 0,
+          "positive_true_key_rank": 164,
+          "negative_top_key": 2,
+          "negative_true_key_rank": 1
+        },
+        "500": {
+          "positive_top_key": 46,
+          "positive_true_key_rank": 75,
+          "negative_top_key": 22,
+          "negative_true_key_rank": 102
+        },
+        "1000": {
+          "positive_top_key": 74,
+          "positive_true_key_rank": 55,
+          "negative_top_key": 39,
+          "negative_true_key_rank": 165
+        },
+        "2000": {
+          "positive_top_key": 19,
+          "positive_true_key_rank": 99,
+          "negative_top_key": 106,
+          "negative_true_key_rank": 121
+        },
+        "5000": {
+          "positive_top_key": 62,
+          "positive_true_key_rank": 120,
+          "negative_top_key": 55,
+          "negative_true_key_rank": 113
+        },
+        "10000": {
+          "positive_top_key": 62,
+          "positive_true_key_rank": 29,
+          "negative_top_key": 55,
+          "negative_true_key_rank": 217
+        }
+      }
+    },
+    {
+      "state": "adapt_125",
+      "state_sha256": "286876c3b67911634fae0ff5ca279d342b560ffbbd67614276545c2ea8a9d2b6",
+      "class_correct": 65,
+      "positive_ge_full": 1.0001652986343021,
+      "negative_ge_full": 255.9998347013657,
+      "log_likelihood_nge": {
+        "nge_paper_integer_ge1": 314,
+        "nge_ge_at_most_1_01": 802,
+        "ge_49": 34.279625627655626,
+        "ge_50": 33.68398354702771,
+        "ge_full": 1.0,
+        "rank_49": 3,
+        "rank_50": 6,
+        "rank_full": 1
+      },
+      "summed_probability_nge": {
+        "nge_paper_integer_ge1": 1328,
+        "nge_ge_at_most_1_01": 4723,
+        "ge_49": 68.63873452969833,
+        "ge_50": 68.11880832596378,
+        "ge_full": 1.0001652986343021,
+        "rank_49": 17,
+        "rank_50": 21,
+        "rank_full": 1
+      },
+      "prefixes": {
+        "100": {
+          "positive_top_key": 188,
+          "positive_true_key_rank": 9,
+          "negative_top_key": 206,
+          "negative_true_key_rank": 248
+        },
+        "250": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 77,
+          "negative_true_key_rank": 256
+        },
+        "500": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 237,
+          "negative_true_key_rank": 256
+        },
+        "1000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 249,
+          "negative_true_key_rank": 256
+        },
+        "2000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 205,
+          "negative_true_key_rank": 256
+        },
+        "5000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 205,
+          "negative_true_key_rank": 256
+        },
+        "10000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 143,
+          "negative_true_key_rank": 256
+        }
+      }
+    },
+    {
+      "state": "adapt_500",
+      "state_sha256": "661519abbb9fbb773ef5fb36516e006869d9ad87068f1d377c14d37c1f726cc9",
+      "class_correct": 66,
+      "positive_ge_full": 1.0001450716355564,
+      "negative_ge_full": 255.99985492836444,
+      "log_likelihood_nge": {
+        "nge_paper_integer_ge1": 422,
+        "nge_ge_at_most_1_01": 1112,
+        "ge_49": 39.80206552556241,
+        "ge_50": 39.207621060389755,
+        "ge_full": 1.0,
+        "rank_49": 3,
+        "rank_50": 4,
+        "rank_full": 1
+      },
+      "summed_probability_nge": {
+        "nge_paper_integer_ge1": 1429,
+        "nge_ge_at_most_1_01": 4757,
+        "ge_49": 65.47380845533435,
+        "ge_50": 64.94783765862675,
+        "ge_full": 1.0001450716355564,
+        "rank_49": 96,
+        "rank_50": 103,
+        "rank_full": 1
+      },
+      "prefixes": {
+        "100": {
+          "positive_top_key": 188,
+          "positive_true_key_rank": 50,
+          "negative_top_key": 237,
+          "negative_true_key_rank": 207
+        },
+        "250": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 237,
+          "negative_true_key_rank": 256
+        },
+        "500": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 237,
+          "negative_true_key_rank": 256
+        },
+        "1000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 223,
+          "negative_true_key_rank": 256
+        },
+        "2000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 231,
+          "negative_true_key_rank": 256
+        },
+        "5000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 65,
+          "negative_true_key_rank": 256
+        },
+        "10000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 143,
+          "negative_true_key_rank": 256
+        }
+      }
+    },
+    {
+      "state": "adapt_2000",
+      "state_sha256": "983a8f64bc955ed5b1f3719759884dab4ff0226f88ad75a0012813a200a0fe8d",
+      "class_correct": 75,
+      "positive_ge_full": 1.0002592970746107,
+      "negative_ge_full": 255.99974070292538,
+      "log_likelihood_nge": {
+        "nge_paper_integer_ge1": 322,
+        "nge_ge_at_most_1_01": 852,
+        "ge_49": 29.12866122835961,
+        "ge_50": 28.597092713140956,
+        "ge_full": 1.0,
+        "rank_49": 6,
+        "rank_50": 8,
+        "rank_full": 1
+      },
+      "summed_probability_nge": {
+        "nge_paper_integer_ge1": 1324,
+        "nge_ge_at_most_1_01": 4881,
+        "ge_49": 56.44588631940239,
+        "ge_50": 55.91164820856904,
+        "ge_full": 1.0002592970746107,
+        "rank_49": 75,
+        "rank_50": 79,
+        "rank_full": 1
+      },
+      "prefixes": {
+        "100": {
+          "positive_top_key": 210,
+          "positive_true_key_rank": 53,
+          "negative_top_key": 237,
+          "negative_true_key_rank": 204
+        },
+        "250": {
+          "positive_top_key": 210,
+          "positive_true_key_rank": 7,
+          "negative_top_key": 247,
+          "negative_true_key_rank": 250
+        },
+        "500": {
+          "positive_top_key": 84,
+          "positive_true_key_rank": 16,
+          "negative_top_key": 237,
+          "negative_true_key_rank": 241
+        },
+        "1000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 127,
+          "negative_true_key_rank": 256
+        },
+        "2000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 29,
+          "negative_true_key_rank": 256
+        },
+        "5000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 235,
+          "negative_true_key_rank": 256
+        },
+        "10000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 143,
+          "negative_true_key_rank": 256
+        }
+      }
+    },
+    {
+      "state": "adapt_5000",
+      "state_sha256": "5599accdbc7bb2ac915fc8aef9f48abc0fc0abd776ce654cd5eab553e7aeb48c",
+      "class_correct": 64,
+      "positive_ge_full": 1.0040910248196313,
+      "negative_ge_full": 255.99590897518036,
+      "log_likelihood_nge": {
+        "nge_paper_integer_ge1": 576,
+        "nge_ge_at_most_1_01": 1671,
+        "ge_49": 40.6867228216561,
+        "ge_50": 40.13021418527859,
+        "ge_full": 1.0000000000082543,
+        "rank_49": 47,
+        "rank_50": 54,
+        "rank_full": 1
+      },
+      "summed_probability_nge": {
+        "nge_paper_integer_ge1": 2687,
+        "nge_ge_at_most_1_01": 8610,
+        "ge_49": 67.51103194135925,
+        "ge_50": 67.02428881847254,
+        "ge_full": 1.0040910248196313,
+        "rank_49": 109,
+        "rank_50": 115,
+        "rank_full": 1
+      },
+      "prefixes": {
+        "100": {
+          "positive_top_key": 104,
+          "positive_true_key_rank": 89,
+          "negative_top_key": 235,
+          "negative_true_key_rank": 168
+        },
+        "250": {
+          "positive_top_key": 180,
+          "positive_true_key_rank": 13,
+          "negative_top_key": 235,
+          "negative_true_key_rank": 244
+        },
+        "500": {
+          "positive_top_key": 236,
+          "positive_true_key_rank": 30,
+          "negative_top_key": 217,
+          "negative_true_key_rank": 227
+        },
+        "1000": {
+          "positive_top_key": 114,
+          "positive_true_key_rank": 11,
+          "negative_top_key": 179,
+          "negative_true_key_rank": 246
+        },
+        "2000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 65,
+          "negative_true_key_rank": 256
+        },
+        "5000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 235,
+          "negative_true_key_rank": 256
+        },
+        "10000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 195,
+          "negative_true_key_rank": 256
+        }
+      }
+    },
+    {
+      "state": "adapt_10000",
+      "state_sha256": "c59e2b135cbbdae9869dc94a4667698abfce2797759d1aa1cf84f39e3a05fb20",
+      "class_correct": 44,
+      "positive_ge_full": 1.5217082806642819,
+      "negative_ge_full": 255.47829171933572,
+      "log_likelihood_nge": {
+        "nge_paper_integer_ge1": 1012,
+        "nge_ge_at_most_1_01": 3055,
+        "ge_49": 60.81547171812721,
+        "ge_50": 60.26048561497309,
+        "ge_full": 1.000000274622467,
+        "rank_49": 24,
+        "rank_50": 24,
+        "rank_full": 1
+      },
+      "summed_probability_nge": {
+        "nge_paper_integer_ge1": 7273,
+        "nge_ge_at_most_1_01": null,
+        "ge_49": 86.17304538394575,
+        "ge_50": 85.78251937247244,
+        "ge_full": 1.5217082806642819,
+        "rank_49": 45,
+        "rank_50": 50,
+        "rank_full": 1
+      },
+      "prefixes": {
+        "100": {
+          "positive_top_key": 96,
+          "positive_true_key_rank": 30,
+          "negative_top_key": 199,
+          "negative_true_key_rank": 227
+        },
+        "250": {
+          "positive_top_key": 132,
+          "positive_true_key_rank": 80,
+          "negative_top_key": 199,
+          "negative_true_key_rank": 177
+        },
+        "500": {
+          "positive_top_key": 172,
+          "positive_true_key_rank": 165,
+          "negative_top_key": 239,
+          "negative_true_key_rank": 92
+        },
+        "1000": {
+          "positive_top_key": 146,
+          "positive_true_key_rank": 38,
+          "negative_top_key": 57,
+          "negative_true_key_rank": 219
+        },
+        "2000": {
+          "positive_top_key": 30,
+          "positive_true_key_rank": 27,
+          "negative_top_key": 217,
+          "negative_true_key_rank": 230
+        },
+        "5000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 243,
+          "negative_true_key_rank": 256
+        },
+        "10000": {
+          "positive_top_key": 2,
+          "positive_true_key_rank": 1,
+          "negative_top_key": 223,
+          "negative_true_key_rank": 256
+        }
+      }
+    }
+  ]
+}

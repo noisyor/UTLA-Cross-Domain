@@ -6,7 +6,7 @@ This is the code repository for reproducing the experiments from "Attack from Sh
 
 **Paper:** [ACM Digital Library](https://doi.org/10.1145/3779208.3805969)
 
-Users are requested to download the datasets from the public sources linked below and place them in the expected `Data/` subdirectories before running experiments.
+Download the datasets from the links below and follow the placement instructions in each experiment folder.
 
 ## Setup
 
@@ -20,39 +20,30 @@ The scripts use PyTorch and will use CUDA when a GPU is available.
 
 ## Repository Organization
 
-The repository is organized by source or benchmark dataset:
+The repository is organized by source or benchmark dataset. Each folder contains source profiling and UTLA transfer code; some also include direct-transfer baselines.
 
 1. `XMEGA-Power`: XMEGA power traces from the CDPA-SCA cross-device dataset.
 2. `XMEGA-EM`: XMEGA EM traces from the CDPA-SCA cross-probe-position dataset.
 3. `Sakura-AES`: Sakura AES traces from the CDPA-SCA cross-device dataset.
-4. `ASCADv1-variable-key`: ASCAD variable-key profiling, direct-transfer, and UTLA code.
-5. `ASCADv2`: ASCADv2 profiling, direct-transfer, and ASCADv2-to-ASCADv1 UTLA code.
-6. `x86-Cache`: x86 cache-timing profiling, direct-transfer, and x86-to-XMEGA UTLA code.
-7. `CHES-2025`: CHES Challenge 2025 profiling and CHES-to-XMEGA transfer code.
+4. `ASCADv1-variable-key`: ASCAD variable-key traces.
+5. `ASCADv2`: ASCADv2 traces.
+6. `x86-Cache`: x86 cache-timing traces.
+7. `CHES-2025`: CHES Challenge 2025 traces.
 
-Each experiment folder has a local `Readme.md` with dataset layout notes. Output files are written to `models/`, `results/`, and `figures/` subdirectories when scripts are run.
+Each experiment folder has a local `Readme.md` with dataset layout notes.
 
-## Data Layout
+The [Examples](Examples/README.md) directory contains runnable UTLA transfer examples and Slurm commands.
 
-For XMEGA-style datasets and the x86 cache dataset, expected local paths look like:
+## Datasets
 
-```text
-XMEGA-Power/Data/device01/
-XMEGA-EM/Data/device01/
-x86-Cache/dataset.h5
-```
-
-with files such as `X_train.npy`, `X_attack.npy`, `Y_ID_train.npy`, `Y_ID_attack.npy`, `plaintexts_train.npy`, and `plaintexts_attack.npy`.
-
-For Sakura-AES, expected device directories look like:
-
-```text
-Sakura-AES/Data/device1/
-```
-
-with files such as `X_train.npy`, `X_attack.npy`, `Y_train.npy`, `Y_attack.npy`, and `ciphertexts_attack.npy`.
-
-For CHES Challenge 2025, place `CHES_Challenge.h5` in `CHES-2025/`, or set `CHES_DATA_PATH` and `CHES_PREPROCESSED_PATH` to external locations.
+- XMEGA-Power: [CDPA-SCA XMEGA traces](https://github.com/CDPA-SCA/Cross-Device-Profiled-Attack/tree/main/Different_Devices/XMEGA/Data)
+- XMEGA-EM: [CDPA-SCA probe-position traces](https://github.com/CDPA-SCA/Cross-Device-Profiled-Attack/tree/main/Different_Probe_Positions/Data)
+- Sakura-AES: [CDPA-SCA Sakura traces](https://github.com/CDPA-SCA/Cross-Device-Profiled-Attack/tree/main/Different_Devices/SAKURA_AES/Data)
+- ASCADv1 variable key: [HDF5 file](https://static.data.gouv.fr/resources/ascad-atmega-8515-variable-key/20190903-083349/ascad-variable.h5)
+- ASCAD fixed key and desynchronized traces: [ASCAD archive](https://www.data.gouv.fr/s/resources/ascad/20180530-163000/ASCAD_data.zip)
+- ASCADv2: [ASCADv2 dataset](https://www.data.gouv.fr/datasets/ascadv2)
+- x86-Cache: [dataset.zip](https://github.com/Cross-Platform-Cache-Attack/x86-high-freq-cache-timing-leakage/blob/main/dataset.zip)
+- CHES-2025: [public dataset](https://drive.google.com/drive/folders/1JGbphwZXQvN_tEhpBIbQ-q-pN9wkqKQ-?usp=sharing)
 
 ## Core Workflow
 
@@ -83,41 +74,3 @@ python UTLA_from_Sakura_to_XMEGA-Power.py 1 1 2
 python x86_XMEGA_cross_UTLA.py 1 1 2
 python ASCADV2_to_ASCADV1_Transfer_UTLA.py 1 1 1 1 0
 ```
-
-For CHES-to-XMEGA:
-
-```bash
-cd CHES-2025
-python ches-preprocessing.py
-python Source_profiling.py
-python UTLA_from_CHES_to_XMEGA-Power.py --mode transfer --device 2
-```
-
-## Bounded Smoke Runs
-
-The ASCADv1 profiling and ASCADv1-to-fixed-key UTLA scripts support environment variables for quick trainability checks. These smoke runs exercise data loading, one training pass, checkpoint save/load, transfer training, and result writing.
-
-```bash
-cd ASCADv1-variable-key
-export UTLA_BATCH_SIZE=20
-export UTLA_TOTAL_EPOCHS=1
-export UTLA_FINETUNE_EPOCHS=1
-export UTLA_LOG_INTERVAL=1
-export UTLA_TRAIN_NUM=40
-export UTLA_SOURCE_TEST_NUM=40
-export UTLA_TARGET_FINETUNE_NUM=40
-export UTLA_TARGET_TEST_NUM=40
-export UTLA_TRACE_NUM_MAX=40
-export UTLA_GE_LOSS_TRACE_NUM_MAX=40
-
-python Source_Profiling.py 1 0
-UTLA_SOURCE_CHECKPOINT=./models/pre-trained_device_ASCADv1_wGE1.pth \
-  python ASCADV1_to_ASCAD_Transfer_UTLA.py 1 1 1
-```
-
-## Public Dataset Sources
-
-- XMEGA-Power and Sakura-AES: [CDPA-SCA Cross-Device Profiled Attack](https://github.com/CDPA-SCA/Cross-Device-Profiled-Attack)
-- ASCADv1 and ASCADv2: [ANSSI-FR ASCAD](https://github.com/ANSSI-FR/ASCAD)
-- x86-Cache: [Cross-Platform Cache Attack Dataset](https://github.com/Cross-Platform-Cache-Attack/x86-high-freq-cache-timing-leakage)
-- CHES Challenge 2025: [official challenge page](https://pace-tl.gitbook.io/ches-challenge-2025)

@@ -1,0 +1,132 @@
+{
+  "task": {
+    "index": 30,
+    "method": "utla",
+    "source_modality": "Power",
+    "source_device": 4,
+    "target_modality": "Power",
+    "target_device": 7,
+    "source_state_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+    "seed": 4607,
+    "target_budget": 20000,
+    "start": "copy",
+    "perturbation": "clean"
+  },
+  "effective_training": {
+    "steps": 10000,
+    "save_steps": [
+      125,
+      500,
+      2000,
+      5000,
+      10000
+    ],
+    "batch_size": 50,
+    "target_budget": 20000,
+    "encoder_lr": 0.001,
+    "cdpa_lr": 0.0001,
+    "discriminator_lr": 0.0001,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "utla_mmd_encoder_weight": 2.0,
+    "utla_mmd_earlier_weight": 0.05,
+    "utla_adversarial_weight": 1.0,
+    "cdpa_mmd_weight": 0.1,
+    "cdpa_grad_clip": 1.0,
+    "alpa_adversarial_weight": 0.05
+  },
+  "source_model_sha256": "e70b1aa27104f9cc84902aa17117a6bb132366a598e64e293888ebdd44c175a8",
+  "source_rows": 25000,
+  "target_unique_rows": 20000,
+  "target_labels_loaded": false,
+  "target_plaintexts_loaded": false,
+  "source_labels_loaded": false,
+  "score_data_loaded": false,
+  "classifier_unchanged": true,
+  "isolation": {
+    "landlock_abi": 5,
+    "allowed_roots": [
+      "/usr",
+      "/usr/lib",
+      "/usr/lib64",
+      "/etc",
+      "/proc",
+      "/sys",
+      "/home/USER/venvs/asiaccs_20261009",
+      "/apps/aicr/packages/miniforge3/25.3.0-3/3fiwftn",
+      "/dev",
+      "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/packages/1361605_30",
+      "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/runs/1361605_30/training"
+    ]
+  },
+  "forbidden_read_probes": [
+    "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/inputs/XMEGA-Power/Data/device07/Y_ID_train.npy",
+    "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/inputs/XMEGA-Power/Data/device07/plaintexts_train.npy",
+    "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/inputs/XMEGA-Power/Data/device07/X_attack.npy",
+    "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/inputs/XMEGA-Power/Data/device07/Y_ID_attack.npy",
+    "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/inputs/XMEGA-Power/Data/device07/plaintexts_attack.npy",
+    "/scratch/USER/AsiaCCS-2026-validation/xmega_power_homogeneous_20261015/inputs/XMEGA-Power/Data/device04/Y_ID_train.npy"
+  ],
+  "milestones": [
+    {
+      "step": 125,
+      "elapsed_seconds": 0.43717892467975616,
+      "model_loss": 1.7658627033233643,
+      "source_ce": null,
+      "weighted_mmd": 1.1982100009918213,
+      "adversarial_loss": 0.567652702331543,
+      "critic_loss": 0.7286838293075562,
+      "critic_accuracy": 0.44999998807907104,
+      "preclip_grad_norm": null,
+      "state_sha256": "ed09cc448503374095db1285000bd9644012362f6d7fd702cea7a1889e40b8e9"
+    },
+    {
+      "step": 500,
+      "elapsed_seconds": 1.441216565668583,
+      "model_loss": 1.2624170780181885,
+      "source_ce": null,
+      "weighted_mmd": 0.646507740020752,
+      "adversarial_loss": 0.6159093976020813,
+      "critic_loss": 0.775993287563324,
+      "critic_accuracy": 0.10999999940395355,
+      "preclip_grad_norm": null,
+      "state_sha256": "025cb966d9061e748ab51974fe82fa4f95ea40ea25a5261aa2e8705b10581dcd"
+    },
+    {
+      "step": 2000,
+      "elapsed_seconds": 5.432373668067157,
+      "model_loss": 1.1496105194091797,
+      "source_ce": null,
+      "weighted_mmd": 0.45520442724227905,
+      "adversarial_loss": 0.6944060325622559,
+      "critic_loss": 0.6971304416656494,
+      "critic_accuracy": 0.429999977350235,
+      "preclip_grad_norm": null,
+      "state_sha256": "0fafc69b72adac8bb37a4ac96da98815a09a09049f56d12d2ffbcc3df6ade7a1"
+    },
+    {
+      "step": 5000,
+      "elapsed_seconds": 13.401653544045985,
+      "model_loss": 1.0827736854553223,
+      "source_ce": null,
+      "weighted_mmd": 0.36875858902931213,
+      "adversarial_loss": 0.7140151262283325,
+      "critic_loss": 0.6818321347236633,
+      "critic_accuracy": 0.550000011920929,
+      "preclip_grad_norm": null,
+      "state_sha256": "ec853d8be214b2bfe48e7f5a9138d62985b40d43f1a0252004663177991103c5"
+    },
+    {
+      "step": 10000,
+      "elapsed_seconds": 26.659450735896826,
+      "model_loss": 1.1278166770935059,
+      "source_ce": null,
+      "weighted_mmd": 0.4046849012374878,
+      "adversarial_loss": 0.7231317162513733,
+      "critic_loss": 0.6668388843536377,
+      "critic_accuracy": 0.6299999952316284,
+      "preclip_grad_norm": null,
+      "state_sha256": "fc55e1f3135bcb47d6ca53c1e7f7d988684b943998fa7790315b0188eb6dcd7b"
+    }
+  ]
+}

@@ -20,6 +20,10 @@ import sys
 import h5py
 import torch.nn.functional as F
 
+for output_dir in ("figures", "models", "results"):
+    os.makedirs(output_dir, exist_ok=True)
+
+
 # main
 train_first_time= int(sys.argv[1])
 print_intermediate_GE = int(sys.argv[2]) 
@@ -223,7 +227,7 @@ def test(model, device_id, disp_GE=True, model_flag='pretrained'):
     print('Target test loss: {:.4f}, Target test accuracy: {}/{} ({:.2f}%)\n'.format(
         test_loss.data, correct, len(test_loader.dataset),
         100. * correct / len(test_loader.dataset)))
-    # show the guessing entropy and success rate
+    # Plot guessing entropy and accuracy.
     if disp_GE:
         plot_guessing_entropy(test_preds_all.numpy(), device_id, model_flag)
 
